@@ -7,9 +7,9 @@ at end of input. Standard library only; deterministic; no clock, no network,
 no files.
 
 The design (see STRATEGY.md):
-  * Early entry. An asset is bought when its latest close sits above 99%
+  * Early entry. An asset is bought when its latest close sits above 98.5%
     of its 48-candle (12-hour) moving average, for two steps running. The
-    1% head start buys just before the price crosses its average, so the
+    1.5% head start buys just before the price crosses its average, so the
     bot is invested at the start of a move instead of a few steps in; the
     two-step confirmation filters one-step price spikes, which are the
     noise a head start would otherwise buy. The 48-candle average is
@@ -47,10 +47,10 @@ ASSETS = ("ETH", "SOL", "RAY")
 # The trend span: 48 closes is 12 hours. The bot may trade only once that
 # many closes exist; until then the average is not defined.
 SPAN = 48
-# Buy when the close is above 99% of the average (a 1% head start), and
+# Buy when the close is above 98.5% of the average (a 1.5% head start), and
 # only once that has held for two steps running.
-HEAD_START_NUM = 99
-HEAD_START_DEN = 100
+HEAD_START_NUM = 197
+HEAD_START_DEN = 200
 CONFIRM_STEPS = 2
 # Share of marked equity spent on each buy (percent, whole number).
 SHARE = 33
@@ -255,7 +255,7 @@ class Bot:
                 return {"action": "sell", "pct": 100}
             return HOLD
 
-        # Not holding: buy when the close is above 99% of its average,
+        # Not holding: buy when the close is above 98.5% of its average,
         # confirmed for two steps running. The head start gets the bot
         # invested at the start of a move; the confirmation keeps it from
         # buying a one-step spike.

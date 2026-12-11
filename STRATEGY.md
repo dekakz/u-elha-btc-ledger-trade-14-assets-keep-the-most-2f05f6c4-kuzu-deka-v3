@@ -23,9 +23,9 @@ after v1's. v3 closes that gap without giving back v2's flat-day gains.
 
 ## The rules
 
-**1. An early entry: 1% below a 48-candle average, confirmed twice.**
-An asset is bought when its latest close sits above 99% of the mean of its
-last 48 closes (12 hours), and that has held for two steps running. The 1%
+**1. An early entry: 1.5% below a 48-candle average, confirmed twice.**
+An asset is bought when its latest close sits above 98.5% of the mean of its
+last 48 closes (12 hours), and that has held for two steps running. The 1.5%
 head start buys just before the price crosses its average, so the bot is
 invested at the start of a move instead of a few steps in; the two-step
 confirmation filters one-step price spikes, which are the noise a head
